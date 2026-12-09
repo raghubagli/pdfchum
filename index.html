@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <header style="background:var(--surface);border-bottom:1px solid var(--border)">
@@ -16,7 +16,7 @@
       <div style="background:var(--accent);color:var(--on)" class="w-9 h-9 rounded-xl grid place-items-center font-bold">P</div>
       <div><div class="font-bold text-lg leading-tight">PocketPDF Web</div><div class="muted text-xs">100% in your browser. Your files never leave this device.</div></div>
     </div>
-    <nav class="flex overflow-x-auto mt-2" role="tablist" id="tabs">
+    <nav class="grid grid-cols-2 sm:flex mt-2" role="tablist" id="tabs">
       <button class="tab" role="tab" data-t="conv" aria-selected="true">Text / Image to PDF</button>
       <button class="tab" role="tab" data-t="merge" aria-selected="false">Merge / Split</button>
       <button class="tab" role="tab" data-t="wm" aria-selected="false">Watermark</button>
@@ -81,10 +81,11 @@
 
 <!-- CONVERT -->
 <section id="p-conv" class="card">
-  <div class="seg mb-4" id="seg-cv"><button data-m="text" aria-pressed="true">Text</button><button data-m="img" aria-pressed="false">Images</button></div>
+  <div class="seg mb-4" id="seg-cv"><button data-m="text" aria-pressed="true">Documents</button><button data-m="img" aria-pressed="false">Images</button></div>
   <div id="c-text">
-    <label class="lbl" for="tx">Type or paste text</label>
-    <textarea id="tx" class="inp" rows="10" placeholder="Your text becomes a selectable, copy-pasteable PDF…"></textarea>
+    <label class="drop"><input id="dc-in" type="file" accept=".txt,.md,.csv,.log,.docx,.xlsx,.xls,.pptx" multiple class="hid"><b>Choose documents</b> <span class="muted">Word (.docx), Excel (.xlsx/.xls), PowerPoint (.pptx), .txt, .md, .csv</span></label>
+    <p class="muted text-sm mt-2">The text content of each file is converted into a selectable-text PDF, one file after another. Images, fonts and page layout aren’t carried over.</p>
+    <div id="dc-list"></div>
     <div class="grid sm:grid-cols-[1fr_auto] gap-3 items-end mt-4"><div><label class="lbl" for="fn-text">File name</label><input id="fn-text" class="inp" value="document"></div><button id="tx-go" class="btn">Create PDF</button></div>
   </div>
   <div id="c-img" class="hid">
@@ -95,6 +96,9 @@
 </section>
 <p class="muted text-xs text-center mt-6">Processing happens locally with pdf-lib and pdf.js. Nothing is uploaded.</p>
 </main>
-<script src="script.js?v=2" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="script.js?v=3" defer></script>
 </body>
 </html>

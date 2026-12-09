@@ -124,14 +124,31 @@ $('#sg-go').onclick=e=>run(e.currentTarget,'Signing…',async()=>{
   pg.drawImage(img,{x,y,width:sw,height:sh});
   await save(await d.save(),fname('#fn-sign','signed'))});
 
-/* text -> pdf */
+/* documents -> pdf */
+const docs=[],ext=n=>(n.split('.').pop()||'').toLowerCase(),OK=['txt','md','csv','log','docx','xlsx','xls','pptx'];
+const dec=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
+async function extractText(f){const e=ext(f.name);
+  if(['txt','md','csv','log'].includes(e))return f.text();
+  if(e==='docx')return(await mammoth.extractRawText({arrayBuffer:await rd(f)})).value;
+  if(e==='xlsx'||e==='xls'){const wb=XLSX.read(await rd(f),{type:'array'});return wb.SheetNames.map(n=>'=== '+n+' ===\n'+XLSX.utils.sheet_to_csv(wb.Sheets[n],{FS:'  |  '}).trim()).join('\n\n')}
+  const z=await JSZip.loadAsync(await rd(f)),names=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/\d+/g).pop())-parseInt(b.match(/\d+/g).pop())),out=[];
+  for(const[i,n]of names.entries()){const x=await z.files[n].async('string');out.push('--- Slide '+(i+1)+' ---\n'+dec(x.replace(/<\/a:p>/g,'\n').replace(/<[^>]+>/g,'')).trim())}
+  return out.join('\n\n')}
+$('#dc-in').onchange=async e=>{for(const f of e.target.files){const x=ext(f.name);
+  if(['doc','ppt','odt','odp','ods'].includes(x)){msg('“'+f.name+'” is an older format. Save it as .docx, .pptx or .xlsx first.','err');continue}
+  if(!OK.includes(x)){msg('Skipped “'+f.name+'”: unsupported file type.','err');continue}
+  try{docs.push({name:f.name,text:await extractText(f)})}catch(err){console.error(err);msg('Couldn’t read “'+f.name+'”. It may be damaged or password-protected.','err')}}
+  e.target.value='';list('#dc-list',docs)};
 $('#tx-go').onclick=e=>run(e.currentTarget,'Creating…',async()=>{
-  const text=$('#tx').value.replace(/\r/g,'').replace(/\t/g,'    ');if(!text.trim())throw new Error('Type or paste some text first.');
-  const d=await PDFDocument.create(),font=await d.embedFont(StandardFonts.Helvetica),W=595,H=842,M=50,S=11,L=15,mw=W-2*M;
-  let pg=d.addPage([W,H]),y=H-M;const line=t=>{if(y<M){pg=d.addPage([W,H]);y=H-M}if(t)pg.drawText(t,{x:M,y,size:S,font});y-=L};
-  try{for(const para of text.split('\n')){let cur='';for(const w of para.split(' ')){const t=cur?cur+' '+w:w;if(font.widthOfTextAtSize(t,S)<=mw)cur=t;else{line(cur);cur=w}}line(cur)}}
-  catch(err){if(/encode|WinAnsi/i.test(err.message))throw new Error('Your text has characters the PDF font can’t draw (for example emoji or non-Latin scripts). Please use standard Latin text.');throw err}
-  await save(await d.save(),fname('#fn-text','document'))});
+  if(!docs.length)throw new Error('Add at least one document first.');
+  if(!docs.some(x=>x.text.trim()))throw new Error('No readable text was found in those files.');
+  const d=await PDFDocument.create(),font=await d.embedFont(StandardFonts.Helvetica),W=595,H=842,M=50,S=11,L=15,mw=W-2*M,ok=new Map();let bad=0,pg,y;
+  const clean=t=>Array.from(t).map(c=>{if(c==='\n')return c;let v=ok.get(c);if(v===undefined){try{font.widthOfTextAtSize(c,S);v=true}catch(_){v=false}ok.set(c,v)}if(!v){bad++;return'?'}return c}).join('');
+  const np=()=>{pg=d.addPage([W,H]);y=H-M},line=t=>{if(y<M)np();if(t)pg.drawText(t,{x:M,y,size:S,font});y-=L};
+  for(const it of docs){np();const text=clean(it.text.replace(/\r/g,'').replace(/\u00a0/g,' ').replace(/\t/g,'    '));
+    for(const para of text.split('\n')){let cur='';for(const w of para.split(' ')){const t=cur?cur+' '+w:w;if(font.widthOfTextAtSize(t,S)<=mw)cur=t;else{if(cur)line(cur);cur=w}}line(cur)}}
+  await save(await d.save(),fname('#fn-text','document'));
+  if(bad)msg('Saved. '+bad+' unsupported character(s) (such as emoji or non-Latin scripts) were replaced with “?”.','info',true)});
 
 /* images -> pdf */
 const ims=[];
