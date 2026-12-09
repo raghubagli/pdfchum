@@ -62,11 +62,12 @@ let sp=null;
 $('#sp-in').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   if(!isPdf(f)){msg('Please choose a PDF file.','err');return}
   try{sp=await rd(f);const d=await loadPdf(sp);sp.n=d.getPageCount();autoName('#fn-split',f.name,'split');$('#sp-info').textContent=f.name+' · '+sp.n+' page'+(sp.n===1?'':'s')}catch(err){sp=null;$('#sp-info').textContent='';msg(err.message,'err')}};
-$('#sp-mode').onchange=()=>{const m=$('#sp-mode').value;$('#sp-o-groups').classList.toggle('hid',m!=='groups');$('#sp-o-each').classList.toggle('hid',m!=='each')};
+const spMode=()=>document.querySelector('input[name="sp-mode"]:checked').value;
+$('#sp-mode').onchange=()=>{const m=spMode();$('#sp-o-groups').classList.toggle('hid',m!=='groups');$('#sp-o-each').classList.toggle('hid',m!=='each')};
 const lab=ix=>{const a=ix[0]+1,b=ix[ix.length-1]+1;return ix.every((v,i)=>v===ix[0]+i)?(a===b?''+a:a+'-'+b):'mixed'};
 $('#sp-go').onclick=e=>run(e.currentTarget,'Splitting…',async()=>{
   if(!sp)throw new Error('Upload a PDF first.');
-  const mode=$('#sp-mode').value,n=sp.n,d=await loadPdf(sp);let groups;
+  const mode=spMode(),n=sp.n,d=await loadPdf(sp);let groups;
   if(mode==='each')groups=Array.from({length:n},(_,i)=>[i]);
   else{const s=$('#sp-groups').value;if(!s.trim())throw new Error('Enter the groups, for example 1-3, 4, 5.');
     groups=s.split(',').filter(p=>p.trim()).map(p=>pickRanges(p,n));

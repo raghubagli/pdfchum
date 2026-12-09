@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <header style="background:var(--surface);border-bottom:1px solid var(--border)">
@@ -38,9 +38,9 @@
   <div id="m-split" class="hid">
     <label class="drop"><input id="sp-in" type="file" accept="application/pdf,.pdf" class="hid"><b>Choose a PDF</b> <span class="muted">to extract pages from</span></label>
     <p id="sp-info" class="mt-3 font-medium"></p>
-    <div class="mt-3"><label class="lbl" for="sp-mode">Split method</label><select id="sp-mode" class="inp"><option value="groups">Custom groups</option><option value="each">Split every page separately</option></select></div>
-    <div id="sp-o-groups" class="mt-3"><label class="lbl" for="sp-groups">Groups (each becomes its own PDF)</label><input id="sp-groups" class="inp" placeholder="e.g. 1-3, 4, 5"><label class="flex items-center gap-2 mt-2 text-sm"><input type="checkbox" id="sp-rest" checked> Keep all remaining pages together in one last PDF</label><p class="muted text-sm mt-1">Example: <b>1-3, 4, 5</b> keeps pages 1–3 together, splits 4 and 5 individually, and keeps the rest as one file. You can also use “end”, like 6-end.</p></div>
-    <p id="sp-o-each" class="muted text-sm mt-3 hid">Every page is saved as its own PDF and bundled into a ZIP file.</p>
+    <fieldset id="sp-mode" class="mt-3"><legend class="lbl">Split method</legend><div class="flex flex-wrap gap-x-6 gap-y-2"><label class="flex items-center gap-2"><input type="radio" name="sp-mode" value="each" checked> Split every page separately</label><label class="flex items-center gap-2"><input type="radio" name="sp-mode" value="groups"> Custom groups</label></div></fieldset>
+    <div id="sp-o-groups" class="mt-3 hid"><label class="lbl" for="sp-groups">Groups (each becomes its own PDF)</label><input id="sp-groups" class="inp" placeholder="e.g. 1-3, 4, 5"><label class="flex items-center gap-2 mt-2 text-sm"><input type="checkbox" id="sp-rest" checked> Keep all remaining pages together in one last PDF</label><p class="muted text-sm mt-1">Example: <b>1-3, 4, 5</b> keeps pages 1–3 together, splits 4 and 5 individually, and keeps the rest as one file. You can also use “end”, like 6-end.</p></div>
+    <p id="sp-o-each" class="muted text-sm mt-3">Every page is saved as its own PDF and bundled into a ZIP file.</p>
     <div class="mt-3"><label class="lbl" for="fn-split">File name</label><input id="fn-split" class="inp" value="split"></div>
     <button id="sp-go" class="btn mt-4">Split &amp; download</button>
   </div>
@@ -102,6 +102,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="script.js?v=5" defer></script>
+<script src="script.js?v=6" defer></script>
 </body>
 </html>
