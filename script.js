@@ -9,8 +9,8 @@ const isPdf=f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name);
 const rd=f=>f.arrayBuffer();
 async function loadPdf(buf){try{return await PDFDocument.load(buf)}catch(e){throw new Error('Couldn’t read that PDF. It may be damaged or password-protected.')}}
 const fname=(id,d)=>(($(id).value||'').replace(/\.pdf$/i,'').replace(/[\\/:*?"<>|]+/g,'_').trim()||d)+'.pdf';
-async function save(bytes,name){
-  const blob=new Blob([bytes],{type:'application/pdf'});
+async function save(bytes,name,type='application/pdf'){
+  const blob=new Blob([bytes],{type});
   const dl=window.claude?await claude.use('downloads'):null;
   if(dl){
     try{await dl.save({filename:name,data:blob});msg('Done! Saved '+name,'ok')}
@@ -33,9 +33,9 @@ function list(el,arr,draw){const box=$(el);box.innerHTML='';arr.forEach((it,i)=>
   box.append(r)})}
 function pickRanges(str,n){
   if(!str.trim())throw new Error('Enter the pages to extract, for example 1-3, 5.');
-  const out=[];for(const part of str.split(',')){const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+  const out=[];for(const part of str.split(',')){const m=part.trim().match(/^(\d+|end)(?:\s*-\s*(\d+|end))?$/i),T=x=>/end/i.test(x)?n:+x;
     if(!m)throw new Error('“'+part.trim()+'” isn’t a valid range. Use a format like 1-3, 5.');
-    const a=+m[1],b=m[2]?+m[2]:a;if(a<1||b<a||b>n)throw new Error('Range '+part.trim()+' is outside this PDF (1–'+n+').');
+    const a=T(m[1]),b=m[2]?T(m[2]):a;if(a<1||b<a||b>n)throw new Error('Range '+part.trim()+' is outside this PDF (1–'+n+').');
     for(let i=a;i<=b;i++)out.push(i-1)}return out}
 
 /* tabs */
@@ -59,11 +59,22 @@ let sp=null;
 $('#sp-in').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   if(!isPdf(f)){msg('Please choose a PDF file.','err');return}
   try{sp=await rd(f);const d=await loadPdf(sp);sp.n=d.getPageCount();$('#sp-info').textContent=f.name+' · '+sp.n+' page'+(sp.n===1?'':'s')}catch(err){sp=null;$('#sp-info').textContent='';msg(err.message,'err')}};
-$('#sp-go').onclick=e=>run(e.currentTarget,'Extracting…',async()=>{
+$('#sp-mode').onchange=()=>{const m=$('#sp-mode').value;$('#sp-o-extract').classList.toggle('hid',m!=='extract');$('#sp-o-groups').classList.toggle('hid',m!=='groups');$('#sp-o-each').classList.toggle('hid',m!=='each')};
+const lab=ix=>{const a=ix[0]+1,b=ix[ix.length-1]+1;return ix.every((v,i)=>v===ix[0]+i)?(a===b?''+a:a+'-'+b):'mixed'};
+$('#sp-go').onclick=e=>run(e.currentTarget,'Splitting…',async()=>{
   if(!sp)throw new Error('Upload a PDF first.');
-  const idx=pickRanges($('#sp-range').value,sp.n),d=await loadPdf(sp),out=await PDFDocument.create();
-  (await out.copyPages(d,idx)).forEach(p=>out.addPage(p));
-  await save(await out.save(),fname('#fn-split','extracted'))});
+  const mode=$('#sp-mode').value,n=sp.n,d=await loadPdf(sp);let groups;
+  if(mode==='extract')groups=[pickRanges($('#sp-range').value,n)];
+  else if(mode==='each')groups=Array.from({length:n},(_,i)=>[i]);
+  else{const s=$('#sp-groups').value;if(!s.trim())throw new Error('Enter the groups, for example 1-3, 4, 5.');
+    groups=s.split(',').filter(p=>p.trim()).map(p=>pickRanges(p,n));
+    if($('#sp-rest').checked){const used=new Set(groups.flat()),rest=[];for(let i=0;i<n;i++)if(!used.has(i))rest.push(i);if(rest.length)groups.push(rest)}}
+  const base=fname('#fn-split','split').replace(/\.pdf$/i,''),parts=[];
+  for(const[k,ix]of groups.entries()){const o=await PDFDocument.create();(await o.copyPages(d,ix)).forEach(p=>o.addPage(p));
+    parts.push({name:mode==='extract'?base+'.pdf':mode==='each'?base+'_page-'+(ix[0]+1)+'.pdf':base+'_part'+(k+1)+'_p'+lab(ix)+'.pdf',bytes:await o.save()})}
+  if(parts.length===1)return save(parts[0].bytes,parts[0].name);
+  const z=new JSZip();parts.forEach(p=>z.file(p.name,p.bytes));
+  await save(await z.generateAsync({type:'blob'}),base+'.zip','application/zip')});
 
 /* watermark */
 let wm=null,wmTok=0,wmT;
