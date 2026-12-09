@@ -8,6 +8,8 @@ async function run(b,label,fn){const t=b.textContent;b.disabled=true;b.classList
 const isPdf=f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name);
 const rd=f=>f.arrayBuffer();
 async function loadPdf(buf){try{return await PDFDocument.load(buf)}catch(e){throw new Error('Couldn’t read that PDF. It may be damaged or password-protected.')}}
+const stem=n=>n.replace(/\.[^.]+$/,'');
+function autoName(id,name,suffix){const el=$(id);if(name&&!el.dataset.dirty)el.value=stem(name)+'_'+suffix}
 const fname=(id,d)=>(($(id).value||'').replace(/\.pdf$/i,'').replace(/[\\/:*?"<>|]+/g,'_').trim()||d)+'.pdf';
 async function save(bytes,name,type='application/pdf'){
   const blob=new Blob([bytes],{type});
@@ -30,7 +32,7 @@ function seg(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest(
 function list(el,arr,draw){const box=$(el);box.innerHTML='';arr.forEach((it,i)=>{const r=document.createElement('div');r.className='row';
   const n=document.createElement('span');n.className='flex-1 truncate text-sm';n.textContent=(i+1)+'. '+it.name;r.append(n);
   [['↑',()=>i>0&&([arr[i-1],arr[i]]=[arr[i],arr[i-1]]),'Move up'],['↓',()=>i<arr.length-1&&([arr[i+1],arr[i]]=[arr[i],arr[i+1]]),'Move down'],['✕',()=>arr.splice(i,1),'Remove']].forEach(([t,f,a])=>{const b=document.createElement('button');b.className='btn2';b.textContent=t;b.setAttribute('aria-label',a);b.onclick=()=>{f();list(el,arr)};r.append(b)});
-  box.append(r)})}
+  box.append(r)});arr.onchange&&arr.onchange()}
 function pickRanges(str,n){
   if(!str.trim())throw new Error('Enter the pages to extract, for example 1-3, 5.');
   const out=[];for(const part of str.split(',')){const m=part.trim().match(/^(\d+|end)(?:\s*-\s*(\d+|end))?$/i),T=x=>/end/i.test(x)?n:+x;
@@ -38,6 +40,7 @@ function pickRanges(str,n){
     const a=T(m[1]),b=m[2]?T(m[2]):a;if(a<1||b<a||b>n)throw new Error('Range '+part.trim()+' is outside this PDF (1–'+n+').');
     for(let i=a;i<=b;i++)out.push(i-1)}return out}
 
+document.querySelectorAll('[id^="fn-"]').forEach(el=>el.addEventListener('input',()=>el.dataset.dirty=1));
 /* tabs */
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));
@@ -46,7 +49,7 @@ seg('#seg-ms',m=>{$('#m-merge').classList.toggle('hid',m!=='merge');$('#m-split'
 seg('#seg-cv',m=>{$('#c-text').classList.toggle('hid',m!=='text');$('#c-img').classList.toggle('hid',m!=='img')});
 
 /* merge */
-const mg=[];
+const mg=[];mg.onchange=()=>mg.length&&autoName('#fn-merge',mg[0].name,'merged');
 $('#mg-in').onchange=async e=>{for(const f of e.target.files){if(!isPdf(f)){msg('Skipped “'+f.name+'”: only PDF files can be merged.','err');continue}mg.push({name:f.name,buf:await rd(f)})}e.target.value='';list('#mg-list',mg)};
 $('#mg-go').onclick=e=>run(e.currentTarget,'Merging…',async()=>{
   if(mg.length<2)throw new Error('Add at least two PDFs to merge.');
@@ -58,21 +61,20 @@ $('#mg-go').onclick=e=>run(e.currentTarget,'Merging…',async()=>{
 let sp=null;
 $('#sp-in').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   if(!isPdf(f)){msg('Please choose a PDF file.','err');return}
-  try{sp=await rd(f);const d=await loadPdf(sp);sp.n=d.getPageCount();$('#sp-info').textContent=f.name+' · '+sp.n+' page'+(sp.n===1?'':'s')}catch(err){sp=null;$('#sp-info').textContent='';msg(err.message,'err')}};
-$('#sp-mode').onchange=()=>{const m=$('#sp-mode').value;$('#sp-o-extract').classList.toggle('hid',m!=='extract');$('#sp-o-groups').classList.toggle('hid',m!=='groups');$('#sp-o-each').classList.toggle('hid',m!=='each')};
+  try{sp=await rd(f);const d=await loadPdf(sp);sp.n=d.getPageCount();autoName('#fn-split',f.name,'split');$('#sp-info').textContent=f.name+' · '+sp.n+' page'+(sp.n===1?'':'s')}catch(err){sp=null;$('#sp-info').textContent='';msg(err.message,'err')}};
+$('#sp-mode').onchange=()=>{const m=$('#sp-mode').value;$('#sp-o-groups').classList.toggle('hid',m!=='groups');$('#sp-o-each').classList.toggle('hid',m!=='each')};
 const lab=ix=>{const a=ix[0]+1,b=ix[ix.length-1]+1;return ix.every((v,i)=>v===ix[0]+i)?(a===b?''+a:a+'-'+b):'mixed'};
 $('#sp-go').onclick=e=>run(e.currentTarget,'Splitting…',async()=>{
   if(!sp)throw new Error('Upload a PDF first.');
   const mode=$('#sp-mode').value,n=sp.n,d=await loadPdf(sp);let groups;
-  if(mode==='extract')groups=[pickRanges($('#sp-range').value,n)];
-  else if(mode==='each')groups=Array.from({length:n},(_,i)=>[i]);
+  if(mode==='each')groups=Array.from({length:n},(_,i)=>[i]);
   else{const s=$('#sp-groups').value;if(!s.trim())throw new Error('Enter the groups, for example 1-3, 4, 5.');
     groups=s.split(',').filter(p=>p.trim()).map(p=>pickRanges(p,n));
     if($('#sp-rest').checked){const used=new Set(groups.flat()),rest=[];for(let i=0;i<n;i++)if(!used.has(i))rest.push(i);if(rest.length)groups.push(rest)}}
   const base=fname('#fn-split','split').replace(/\.pdf$/i,''),parts=[];
   for(const[k,ix]of groups.entries()){const o=await PDFDocument.create();(await o.copyPages(d,ix)).forEach(p=>o.addPage(p));
-    parts.push({name:mode==='extract'?base+'.pdf':mode==='each'?base+'_page-'+(ix[0]+1)+'.pdf':base+'_part'+(k+1)+'_p'+lab(ix)+'.pdf',bytes:await o.save()})}
-  if(parts.length===1)return save(parts[0].bytes,parts[0].name);
+    parts.push({name:mode==='each'?base+'_page-'+(ix[0]+1)+'.pdf':base+'_part'+(k+1)+'_p'+lab(ix)+'.pdf',bytes:await o.save()})}
+  if(parts.length===1)return save(parts[0].bytes,base+'.pdf');
   const z=new JSZip();parts.forEach(p=>z.file(p.name,p.bytes));
   await save(await z.generateAsync({type:'blob'}),base+'.zip','application/zip')});
 
@@ -91,7 +93,7 @@ async function makeWM(onlyFirst){
   return d.save()}
 function wmPreview(){clearTimeout(wmT);if(!wm)return;wmT=setTimeout(async()=>{const t=++wmTok;try{const b=await makeWM(true);if(t!==wmTok)return;await renderPage(b,1,$('#wm-pv'));$('#wm-ph').classList.add('hid')}catch(e){$('#wm-ph').classList.remove('hid');$('#wm-ph').textContent=e.message}},250)}
 $('#wm-in').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!isPdf(f)){msg('Please choose a PDF file.','err');return}
-  try{wm=await rd(f);await loadPdf(wm);$('#wm-name').textContent=f.name;wmPreview()}catch(err){wm=null;msg(err.message,'err')}};
+  try{wm=await rd(f);await loadPdf(wm);$('#wm-name').textContent=f.name;autoName('#fn-wm',f.name,'watermarked');wmPreview()}catch(err){wm=null;msg(err.message,'err')}};
 ['#wm-text','#wm-color','#wm-size','#wm-op','#wm-ang'].forEach(s=>$(s).addEventListener('input',()=>{$('#wm-opv').textContent=$('#wm-op').value;wmPreview()}));
 $('#wm-go').onclick=e=>run(e.currentTarget,'Applying…',async()=>save(await makeWM(false),fname('#fn-wm','watermarked')));
 
@@ -105,7 +107,7 @@ pad.addEventListener('pointermove',e=>{if(!down)return;const[x,y]=pt(e);px.lineT
 $('#sg-clear').onclick=()=>{px.clearRect(0,0,pad.width,pad.height);drawn=false};
 async function sgPreview(){if(!sg)return;try{await renderPage(sg,+$('#sg-page').value||1,$('#sg-pv'),380);$('#sg-ph').classList.add('hid')}catch(e){}}
 $('#sg-in').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!isPdf(f)){msg('Please choose a PDF file.','err');return}
-  try{sg=await rd(f);const d=await loadPdf(sg);sg.n=d.getPageCount();$('#sg-name').textContent=f.name;$('#sg-of').textContent='(of '+sg.n+')';$('#sg-page').max=sg.n;sgPreview()}catch(err){sg=null;msg(err.message,'err')}};
+  try{sg=await rd(f);const d=await loadPdf(sg);sg.n=d.getPageCount();$('#sg-name').textContent=f.name;autoName('#fn-sign',f.name,'signed');$('#sg-of').textContent='(of '+sg.n+')';$('#sg-page').max=sg.n;sgPreview()}catch(err){sg=null;msg(err.message,'err')}};
 $('#sg-page').addEventListener('change',sgPreview);
 function inkCrop(){const d=px.getImageData(0,0,pad.width,pad.height).data;let x0=pad.width,y0=pad.height,x1=-1,y1=-1;
   for(let y=0;y<pad.height;y++)for(let x=0;x<pad.width;x++)if(d[(y*pad.width+x)*4+3]>0){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
@@ -136,7 +138,7 @@ $('#sg-go').onclick=e=>run(e.currentTarget,'Signing…',async()=>{
   await save(await d.save(),fname('#fn-sign','signed'))});
 
 /* documents -> pdf */
-const docs=[],ext=n=>(n.split('.').pop()||'').toLowerCase(),OK=['txt','md','csv','log','docx','xlsx','xls','pptx'];
+const docs=[];docs.onchange=()=>docs.length&&autoName('#fn-text',docs[0].name,'converted');const ext=n=>(n.split('.').pop()||'').toLowerCase(),OK=['txt','md','csv','log','docx','xlsx','xls','pptx'];
 const dec=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
 async function extractText(f){const e=ext(f.name);
   if(['txt','md','csv','log'].includes(e))return f.text();
@@ -162,7 +164,7 @@ $('#tx-go').onclick=e=>run(e.currentTarget,'Creating…',async()=>{
   if(bad)msg('Saved. '+bad+' unsupported character(s) (such as emoji or non-Latin scripts) were replaced with “?”.','info',true)});
 
 /* images -> pdf */
-const ims=[];
+const ims=[];ims.onchange=()=>ims.length&&autoName('#fn-img',ims[0].name,'converted');
 $('#im-in').onchange=async e=>{for(const f of e.target.files){const png=f.type==='image/png'||/\.png$/i.test(f.name),jpg=/jpe?g/i.test(f.type)||/\.jpe?g$/i.test(f.name);
   if(!png&&!jpg){msg('Skipped “'+f.name+'”: only JPG and PNG images are supported.','err');continue}ims.push({name:f.name,buf:await rd(f),png})}e.target.value='';list('#im-list',ims)};
 $('#im-go').onclick=e=>run(e.currentTarget,'Creating…',async()=>{
