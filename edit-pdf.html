@@ -6,7 +6,7 @@
 <title>Edit PDF Text Online, Free PDF Editor | PDFChum</title>
 <meta name="description" content="Change existing text in a PDF or add new text anywhere on the page. Pick the font, size, colour, bold and italic. Free, private and works in your browser.">
 <link rel="canonical" href="https://example.com/edit-pdf.html">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#4338ca">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -20,16 +20,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="google-adsense-account" content="ca-pub-0000000000000000">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "PDFChum Edit PDF", "url": "https://example.com/edit-pdf.html", "description": "Change existing text in a PDF or add new text anywhere on the page. Pick the font, size, colour, bold and italic. Free, private and works in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "PDFChum", "url": "https://example.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/"}, {"@type": "ListItem", "position": 2, "name": "Edit PDF", "item": "https://example.com/edit-pdf.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It's completely free, with no sign-up, no watermark added by us and no daily limits. The site is supported by ads."}}, {"@type": "Question", "name": "Are my files uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. All processing happens inside your web browser on your own device. Your files are never sent to PDFChum or anyone else."}}, {"@type": "Question", "name": "Why can't I click any text in my PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Your PDF is probably a scan or was made from images, so its pages are pictures rather than text. This includes Word, Excel and PowerPoint files converted with our Convert to PDF tool. You can still place new text with Add text."}}, {"@type": "Question", "name": "Will the edited text match the original font?", "acceptedAnswer": {"@type": "Answer", "text": "PDFChum picks the closest standard font (Helvetica, Times or Courier) in the original size and colour. You can change the font, size, colour and style in the toolbar."}}, {"@type": "Question", "name": "Can I edit images in the PDF?", "acceptedAnswer": {"@type": "Answer", "text": "No. The editor changes and adds text only."}}]}]}</script>
 </head>
 <body>
-<header style="background:var(--surface);border-bottom:1px solid var(--border)">
+<header class="site-header">
   <div class="max-w-4xl mx-auto px-4">
-    <div class="pt-4">
-      <a class="brand" href="index.html"><span class="brand-badge" aria-hidden="true">P</span><span><span class="font-bold text-lg leading-tight" style="display:block">PDFChum</span><span class="muted text-xs" style="display:block">100% in your browser. Your files never leave this device.</span></span></a>
+    <div class="bar">
+      <a class="brand" href="index.html" aria-label="PDFChum home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4338ca"/><path d="M11 6.5h7l5.5 5.5v13a1.5 1.5 0 0 1-1.5 1.5H11a1.5 1.5 0 0 1-1.5-1.5V8A1.5 1.5 0 0 1 11 6.5z" fill="#fff"/><path d="M18 6.5V12h5.5z" fill="#c7cbfd"/><path d="M12.8 16.5h7M12.8 20h4.6" stroke="#4338ca" stroke-width="1.7" stroke-linecap="round"/></svg><span class="brand-name">PDF<span>Chum</span></span></a>
+      <span class="privacy-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Files never leave your device</span>
     </div>
-    <nav class="grid grid-cols-2 sm:flex sm:overflow-x-auto mt-2" aria-label="PDF tools">
+    <nav class="site-nav" aria-label="PDF tools">
       <a class="tab" href="convert-to-pdf.html">Text / Image to PDF</a>
       <a class="tab" href="merge-split-pdf.html">Merge / Split</a>
       <a class="tab" href="watermark-pdf.html">Watermark</a>
@@ -41,8 +42,8 @@
 </header>
 <main class="max-w-4xl mx-auto px-4 py-6">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> › <span aria-current="page">Edit PDF</span></nav>
-<h1 class="page-title">Edit Text in a PDF</h1>
-<p class="lead">Fix a typo, update a date or fill in a blank. Click the text you want to change, or add new text anywhere on the page.</p>
+<div class="page-head"><div class="page-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/></svg></div><div><h1 class="page-title">Edit Text in a PDF</h1>
+<p class="lead">Fix a typo, update a date or fill in a blank. Click the text you want to change, or add new text anywhere on the page.</p></div></div>
 <div id="msg" class="hid mb-4" role="status"></div>
 <section id="p-edit" class="card" aria-label="Tool">
   <label class="drop"><input id="ed-in" type="file" accept="application/pdf,.pdf" class="hid"><b>Choose a PDF</b> <span id="ed-name" class="muted">to edit</span></label>
@@ -63,10 +64,10 @@
     <div class="grid sm:grid-cols-[1fr_auto] gap-3 items-end mt-4"><div><label class="lbl" for="fn-edit">File name</label><input id="fn-edit" class="inp" value="edited"></div><button id="ed-go" class="btn">Save &amp; download</button></div>
   </div>
 </section>
-<p class="muted text-xs text-center mt-3">Processing happens locally with pdf-lib and PDF.js. Nothing is uploaded.</p>
+<p class="local-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Processed on your device with pdf-lib and PDF.js. Nothing is uploaded.</p>
 <article class="content">
 <h2>How to edit a PDF</h2>
-<ol>
+<ol class="steps">
 <li>Choose your PDF. The first page opens with every editable line of text outlined.</li>
 <li>In <strong>Edit text</strong> mode, click a line, type your change and press <strong>Enter</strong>. Press <strong>Esc</strong> to cancel.</li>
 <li>In <strong>Add text</strong> mode, click anywhere on the page, type and press Enter.</li>
@@ -95,16 +96,16 @@
 <footer class="site-footer">
   <div class="max-w-4xl mx-auto px-4">
     <div class="cols">
+      <div><a class="brand" href="index.html" aria-label="PDFChum home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4338ca"/><path d="M11 6.5h7l5.5 5.5v13a1.5 1.5 0 0 1-1.5 1.5H11a1.5 1.5 0 0 1-1.5-1.5V8A1.5 1.5 0 0 1 11 6.5z" fill="#fff"/><path d="M18 6.5V12h5.5z" fill="#c7cbfd"/><path d="M12.8 16.5h7M12.8 20h4.6" stroke="#4338ca" stroke-width="1.7" stroke-linecap="round"/></svg><span class="brand-name">PDF<span>Chum</span></span></a><p class="about">Free PDF tools that run in your browser. Files are processed on your own device and never uploaded.</p></div>
       <div><h2>PDF tools</h2><ul><li><a href="convert-to-pdf.html">Convert to PDF</a></li><li><a href="merge-split-pdf.html">Merge &amp; Split PDF</a></li><li><a href="watermark-pdf.html">Watermark PDF</a></li><li><a href="sign-pdf.html">Sign PDF</a></li><li><a href="edit-pdf.html">Edit PDF</a></li><li><a href="compress-pdf.html">Compress PDF</a></li></ul></div>
-      <div><h2>PDFChum</h2><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div>
-      <div><h2>Private by design</h2><p class="text-sm muted" style="line-height:1.6">Files are processed on your own device with pdf-lib and PDF.js. They are never uploaded to a server.</p></div>
+      <div><h2>Company</h2><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div>
     </div>
-    <p class="fine">© 2026 PDFChum. Free online PDF tools.</p>
+    <div class="fine"><span>© 2026 PDFChum. All rights reserved.</span><span>Built with pdf-lib and PDF.js</span></div>
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-<script src="js/common.js?v=11" defer></script>
-<script src="js/edit.js?v=11" defer></script>
+<script src="js/common.js?v=12" defer></script>
+<script src="js/edit.js?v=12" defer></script>
 </body>
 </html>
