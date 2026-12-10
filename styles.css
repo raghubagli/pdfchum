@@ -30,9 +30,9 @@ canvas.pv{border:1px solid var(--border);border-radius:8px;background:#fff}
 .tab{text-align:center}
 @media (max-width:639px){.tab{padding:10px 6px;font-size:14px;white-space:normal}}
 input[type=radio],input[type=checkbox]{accent-color:var(--accent)}
-.ti{position:absolute;cursor:text;border-radius:2px}.ti:hover{outline:1px dashed var(--accent);background:rgba(79,70,229,.12)}
+.ti{position:absolute;cursor:text;border-radius:2px;outline:1px dotted rgba(79,70,229,.45)}.ti:hover{outline:1px dashed var(--accent);background:rgba(79,70,229,.12)}
 .te{position:absolute;white-space:pre;cursor:text;overflow:visible}.te:hover{outline:1px dashed var(--accent)}
 #ed-ov.add .ti{pointer-events:none}
-.ti{position:absolute;cursor:text;border-radius:2px}.ti:hover{outline:1px dashed var(--accent);background:rgba(79,70,229,.12)}
+.ti{position:absolute;cursor:text;border-radius:2px;outline:1px dotted rgba(79,70,229,.45)}.ti:hover{outline:1px dashed var(--accent);background:rgba(79,70,229,.12)}
 .te{position:absolute;white-space:pre;cursor:text;overflow:visible}.te:hover{outline:1px dashed var(--accent)}
 #ed-ov.add .ti{pointer-events:none}

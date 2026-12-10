@@ -251,13 +251,15 @@ async function edRender(){const t=++edTok,page=await ed.pdf.getPage(edPage),w0=p
   const tc=await page.getTextContent();edVp=vp;edS=s;
   ed.items=tc.items.filter(it=>it.str&&it.str.trim()).map(it=>{const m=pdfjsLib.Util.transform(vp.transform,it.transform);if(Math.abs(m[1])>.01*Math.hypot(m[2],m[3]))return null;
     const[px,py]=vp.convertToPdfPoint(m[4],m[5]);return{px,py,sz:Math.hypot(m[2],m[3])/s,wpt:it.width,str:it.str,fm:fontMatch(page,it.fontName,tc.styles),key:edPage+':'+Math.round(px)+':'+Math.round(py)}}).filter(Boolean);
-  $('#ed-pg').textContent='Page '+edPage+' of '+ed.n;const ov=$('#ed-ov');ov.style.width=vp.width+'px';ov.style.height=vp.height+'px';edDraw()}
+  $('#ed-pg').textContent='Page '+edPage+' of '+ed.n;const ov=$('#ed-ov');ov.style.width=vp.width+'px';ov.style.height=vp.height+'px';edDraw();
+  if(!ed.items.length)msg('No editable text was found on this page. It is probably a scanned or image-based PDF (this includes PDFs made from Word, PowerPoint or Excel files with the Text / Image to PDF tab, because those pages are pictures). You can still use “Add text” to place new text.','info',true)}
+const edErr=err=>{console.error(err);msg('Couldn’t show that page: '+(err.message||err),'err')};
 const fstyle=(e,z)=>({lineHeight:1.1*z+'px',fontSize:z+'px',fontFamily:FAM[e.f],fontWeight:e.b?700:400,fontStyle:e.i?'italic':'normal',color:e.color});
 function edBox(d,e){const[cx,cy]=edVp.convertToViewportPoint(e.px,e.py),z=e.sz*edS;Object.assign(d.style,{left:cx-1+'px',top:cy-.88*z+'px',height:1.1*z+'px',minWidth:Math.max(8,(e.wpt||0)*edS+2)+'px'});return z}
 function edDraw(){const ov=$('#ed-ov');ov.innerHTML='';ov.className=edMode()==='add'?'add':'';const done=new Set(edEdits.filter(e=>e.page===edPage&&e.kind==='rep').map(e=>e.key));
-  ed.items.forEach(it=>{if(done.has(it.key))return;const d=document.createElement('div');d.className='ti';edBox(d,it);d.onclick=ev=>{ev.stopPropagation();if(edMode()==='edit')edStart(mkRep(it))};ov.append(d)});
+  ed.items.forEach(it=>{if(done.has(it.key))return;const d=document.createElement('div');d.className='ti';edBox(d,it);d.onclick=ev=>{ev.stopPropagation();if(edMode()!=='edit')return;try{edStart(mkRep(it))}catch(err){console.error(err);msg('Couldn’t start editing that text: '+err.message,'err')}};ov.append(d)});
   edEdits.filter(e=>e.page===edPage).forEach(e=>{const d=document.createElement('div');d.className='te';const z=edBox(d,e);Object.assign(d.style,fstyle(e,z),{background:e.kind==='rep'?e.bg:'transparent'});d.textContent=e.text;d.onclick=ev=>{ev.stopPropagation();edStart(e)};ov.append(d)})}
-function mkRep(it){const[cx,cy]=edVp.convertToViewportPoint(it.px,it.py),c=edSample(cx,cy,it.wpt*edS,it.sz*edS);return{id:++edId,page:edPage,kind:'rep',key:it.key,px:it.px,py:it.py,sz:it.sz,wpt:it.wpt,f:it.fm.f,b:it.fm.b,i:it.fm.i,color:c.color,bg:c.bg,text:it.str,orig:it.str}}
+function mkRep(it){const[cx,cy]=edVp.convertToViewportPoint(it.px,it.py),c=edSample(cx,cy,it.wpt*edS,it.sz*edS);return{id:++edId,page:edPage,kind:'rep',key:it.key,px:it.px,py:it.py,sz:it.sz,wpt:it.wpt||0,f:it.fm.f,b:it.fm.b,i:it.fm.i,color:c.color,bg:c.bg,text:it.str,orig:it.str}}
 function edInpStyle(e){const z=e.sz*edS,[cx,cy]=edVp.convertToViewportPoint(e.px,e.py);Object.assign(e.inp.style,fstyle(e,z),{position:'absolute',left:cx-1+'px',top:cy-.88*z+'px',height:1.1*z+'px',width:Math.max(140,(e.wpt||0)*edS+60)+'px',background:e.kind==='rep'?e.bg:'#fff',border:'1px dashed var(--accent)',padding:0,margin:0,outline:'none',boxSizing:'border-box'})}
 function edStart(e){if(edAct)edCommit();edAct=e;const inp=document.createElement('input');e.inp=inp;inp.value=e.text;edInpStyle(e);$('#ed-ov').append(inp);
   $('#ed-font').value=e.f;$('#ed-size').value=Math.round(e.sz*10)/10;$('#ed-color').value=e.color;$('#ed-b').checked=e.b;$('#ed-i').checked=e.i;
@@ -276,8 +278,8 @@ $('#ed-size').addEventListener('input',edTool(e=>{const v=+$('#ed-size').value;i
 $('#ed-ov').onclick=ev=>{if(edMode()!=='add'||!ed||edAct)return;const r=$('#ed-ov').getBoundingClientRect(),sz=+$('#ed-size').value||12,[px,py]=edVp.convertToPdfPoint(ev.clientX-r.left,ev.clientY-r.top+.85*sz*edS);
   edStart({id:++edId,page:edPage,kind:'add',px,py,sz,wpt:0,f:$('#ed-font').value,b:$('#ed-b').checked,i:$('#ed-i').checked,color:$('#ed-color').value,text:''})};
 seg('#ed-seg',m=>{if(edAct)edCommit();$('#ed-hint').textContent=m==='edit'?'Click any text on the page to edit it. Press Enter to apply.':'Click anywhere on the page to place new text, then type and press Enter.';if(ed)edDraw()});
-$('#ed-prev').onclick=()=>{if(!ed||edPage<=1)return;if(edAct)edCommit();edPage--;edRender()};
-$('#ed-next').onclick=()=>{if(!ed||edPage>=ed.n)return;if(edAct)edCommit();edPage++;edRender()};
+$('#ed-prev').onclick=()=>{if(!ed||edPage<=1)return;if(edAct)edCommit();edPage--;edRender().catch(edErr)};
+$('#ed-next').onclick=()=>{if(!ed||edPage>=ed.n)return;if(edAct)edCommit();edPage++;edRender().catch(edErr)};
 $('#ed-undo').onclick=()=>{if(edAct)edCommit();edEdits.pop();if(ed)edDraw()};
 $('#ed-go').onclick=e=>run(e.currentTarget,'Saving…',async()=>{
   if(!ed)throw new Error('Upload a PDF first.');if(edAct)edCommit();if(!edEdits.length)throw new Error('Make at least one change first: click some text to edit it.');
