@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 <header style="background:var(--surface);border-bottom:1px solid var(--border)">
@@ -87,7 +87,7 @@
   <div class="seg mb-4" id="seg-cv"><button data-m="text" aria-pressed="true">Documents</button><button data-m="img" aria-pressed="false">Images</button></div>
   <div id="c-text">
     <label class="drop"><input id="dc-in" type="file" accept=".txt,.md,.csv,.log,.docx,.xlsx,.xls,.pptx" multiple class="hid"><b>Choose documents</b> <span class="muted">Word (.docx), Excel (.xlsx/.xls), PowerPoint (.pptx), .txt, .md, .csv</span></label>
-    <p class="muted text-sm mt-2">The text content of each file is converted into a selectable-text PDF, one file after another. Images, fonts and page layout aren’t carried over.</p>
+    <p class="muted text-sm mt-2">Word, PowerPoint and Excel files keep their look (layout, fonts, images, tables), but the pages become pictures, so their text isn’t selectable. Plain text files stay selectable text.</p>
     <div id="dc-list"></div>
     <div class="grid sm:grid-cols-[1fr_auto] gap-3 items-end mt-4"><div><label class="lbl" for="fn-text">File name</label><input id="fn-text" class="inp" value="document"></div><button id="tx-go" class="btn">Create PDF</button></div>
   </div>
@@ -102,6 +102,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="script.js?v=6" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.3/dist/docx-preview.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pptx-preview@1.0.7/dist/pptx-preview.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="script.js?v=8" defer></script>
 </body>
 </html>
