@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign PDF Online: Draw or Upload Your Signature | PDFChum</title>
+<meta name="description" content="Sign a PDF for free: draw your signature or upload a picture of it, then place it on any page. Works in your browser with no sign-up and no uploads.">
+<link rel="canonical" href="https://example.com/sign-pdf.html">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFChum">
+<meta property="og:title" content="Sign PDF Online: Draw or Upload Your Signature | PDFChum">
+<meta property="og:description" content="Sign a PDF for free: draw your signature or upload a picture of it, then place it on any page. Works in your browser with no sign-up and no uploads.">
+<meta property="og:url" content="https://example.com/sign-pdf.html">
+<meta property="og:image" content="https://example.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-0000000000000000">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="styles.css?v=11">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "PDFChum Sign PDF", "url": "https://example.com/sign-pdf.html", "description": "Sign a PDF for free: draw your signature or upload a picture of it, then place it on any page. Works in your browser with no sign-up and no uploads.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "PDFChum", "url": "https://example.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/"}, {"@type": "ListItem", "position": 2, "name": "Sign PDF", "item": "https://example.com/sign-pdf.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It's completely free, with no sign-up, no watermark added by us and no daily limits. The site is supported by ads."}}, {"@type": "Question", "name": "Is my signature uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your PDF and your signature stay on your device. Everything is processed in your browser and nothing is stored after you close the page."}}, {"@type": "Question", "name": "Can I sign more than one page?", "acceptedAnswer": {"@type": "Answer", "text": "Sign one page, download the result, then open the signed file again and sign the next page."}}, {"@type": "Question", "name": "Is a signature added this way legally binding?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the document and where you live. Simple electronic signatures are accepted for many everyday documents, but some require a certified digital signature. This is general information, not legal advice."}}]}]}</script>
+</head>
+<body>
+<header style="background:var(--surface);border-bottom:1px solid var(--border)">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="pt-4">
+      <a class="brand" href="index.html"><span class="brand-badge" aria-hidden="true">P</span><span><span class="font-bold text-lg leading-tight" style="display:block">PDFChum</span><span class="muted text-xs" style="display:block">100% in your browser. Your files never leave this device.</span></span></a>
+    </div>
+    <nav class="grid grid-cols-2 sm:flex sm:overflow-x-auto mt-2" aria-label="PDF tools">
+      <a class="tab" href="convert-to-pdf.html">Text / Image to PDF</a>
+      <a class="tab" href="merge-split-pdf.html">Merge / Split</a>
+      <a class="tab" href="watermark-pdf.html">Watermark</a>
+      <a class="tab" href="sign-pdf.html" aria-current="page">Sign PDF</a>
+      <a class="tab" href="edit-pdf.html">Edit PDF</a>
+      <a class="tab" href="compress-pdf.html">Compress PDF</a>
+    </nav>
+  </div>
+</header>
+<main class="max-w-4xl mx-auto px-4 py-6">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> › <span aria-current="page">Sign PDF</span></nav>
+<h1 class="page-title">Sign a PDF</h1>
+<p class="lead">Add your handwritten signature to any page of a PDF. Draw it with your mouse, finger or stylus, or use a photo of your signature.</p>
+<div id="msg" class="hid mb-4" role="status"></div>
+<section id="p-sign" class="card" aria-label="Tool">
+  <label class="drop"><input id="sg-in" type="file" accept="application/pdf,.pdf" class="hid"><b>Choose a PDF</b> <span id="sg-name" class="muted">to sign</span></label>
+  <div class="grid md:grid-cols-2 gap-6 mt-4">
+    <div class="space-y-3">
+      <fieldset><legend class="lbl">Signature source</legend><div class="flex gap-6"><label class="flex items-center gap-2"><input type="radio" name="sg-src" value="draw" checked> Draw</label><label class="flex items-center gap-2"><input type="radio" name="sg-src" value="up"> Upload image</label></div></fieldset>
+      <div id="sg-draw"><div class="lbl">Draw your signature</div><canvas id="pad" class="pad" width="600" height="200"></canvas><button id="sg-clear" class="btn2 mt-2">Clear</button></div>
+      <div id="sg-up" class="hid"><label class="drop"><input id="sg-img" type="file" accept="image/png,image/jpeg" class="hid"><b>Choose signature image</b> <span id="sg-imgname" class="muted">PNG or JPG</span></label>
+        <label class="flex items-center gap-2 mt-2 text-sm"><input type="checkbox" id="sg-rmbg" checked> Remove white background</label>
+        <canvas id="sg-imgpv" class="pv hid mt-2" style="max-width:240px;background:#e5e7eb"></canvas></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="lbl" for="sg-page">Page number <span id="sg-of" class="muted"></span></label><input id="sg-page" type="number" min="1" value="1" class="inp"></div>
+        <div><label class="lbl" for="sg-pos">Placement</label><select id="sg-pos" class="inp"><option value="l">Bottom Left</option><option value="c">Bottom Center</option><option value="r" selected>Bottom Right</option><option value="x">Custom area (drag on page preview)</option></select></div>
+      </div>
+      <div><label class="lbl" for="fn-sign">File name</label><input id="fn-sign" class="inp" value="signed"></div>
+      <button id="sg-go" class="btn">Sign &amp; download</button>
+    </div>
+    <div><div class="lbl">Selected page <span class="muted font-normal">(drag on the page to mark the exact signature area, or click to drop one)</span></div><div id="sg-wrap" style="position:relative;display:inline-block;max-width:100%;touch-action:none"><canvas id="sg-pv" class="pv" width="10" height="10"></canvas><div id="sg-box" class="hid"></div></div><p id="sg-ph" class="muted text-sm">Upload a PDF to preview the page.</p></div>
+  </div>
+</section>
+<p class="muted text-xs text-center mt-3">Processing happens locally with pdf-lib and PDF.js. Nothing is uploaded.</p>
+<article class="content">
+<h2>How to sign a PDF</h2>
+<ol>
+<li>Choose the PDF you need to sign. The selected page appears in the preview.</li>
+<li>Draw your signature in the box, or choose <strong>Upload image</strong> and pick a photo or scan of your signature.</li>
+<li>Enter the page number to sign.</li>
+<li>Pick a placement (bottom left, centre or right), or drag a box on the page preview to mark the exact spot. A single click drops a signature-sized box.</li>
+<li>Click <strong>Sign &amp; download</strong>.</li>
+</ol>
+<h2>Tips for a clean signature</h2>
+<ul>
+<li>For an uploaded signature, sign in dark ink on plain white paper and take the photo in good light.</li>
+<li>Keep <strong>Remove white background</strong> ticked so the paper becomes transparent and only the ink shows on the document.</li>
+<li>When drawing, use the whole box. The signature is trimmed and scaled to fit automatically.</li>
+</ul>
+<h2>Electronic signature or digital signature?</h2>
+<p>PDFChum adds a visible image of your handwritten signature to the page. This is often called a simple electronic signature, and it is accepted for many everyday documents such as forms, letters and agreements. It is not a certificate-based digital signature, which some legal, government and banking documents require. If you're not sure, check with whoever asked you to sign.</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Is it free?</summary><p>Yes. It&#x27;s completely free, with no sign-up, no watermark added by us and no daily limits. The site is supported by ads.</p></details>
+<details><summary>Is my signature uploaded anywhere?</summary><p>No. Your PDF and your signature stay on your device. Everything is processed in your browser and nothing is stored after you close the page.</p></details>
+<details><summary>Can I sign more than one page?</summary><p>Sign one page, download the result, then open the signed file again and sign the next page.</p></details>
+<details><summary>Is a signature added this way legally binding?</summary><p>It depends on the document and where you live. Simple electronic signatures are accepted for many everyday documents, but some require a certified digital signature. This is general information, not legal advice.</p></details>
+</div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="cols">
+      <div><h2>PDF tools</h2><ul><li><a href="convert-to-pdf.html">Convert to PDF</a></li><li><a href="merge-split-pdf.html">Merge &amp; Split PDF</a></li><li><a href="watermark-pdf.html">Watermark PDF</a></li><li><a href="sign-pdf.html">Sign PDF</a></li><li><a href="edit-pdf.html">Edit PDF</a></li><li><a href="compress-pdf.html">Compress PDF</a></li></ul></div>
+      <div><h2>PDFChum</h2><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div>
+      <div><h2>Private by design</h2><p class="text-sm muted" style="line-height:1.6">Files are processed on your own device with pdf-lib and PDF.js. They are never uploaded to a server.</p></div>
+    </div>
+    <p class="fine">© 2026 PDFChum. Free online PDF tools.</p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="js/common.js?v=11" defer></script>
+<script src="js/sign.js?v=11" defer></script>
+</body>
+</html>

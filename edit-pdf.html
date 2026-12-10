@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edit PDF Text Online, Free PDF Editor | PDFChum</title>
+<meta name="description" content="Change existing text in a PDF or add new text anywhere on the page. Pick the font, size, colour, bold and italic. Free, private and works in your browser.">
+<link rel="canonical" href="https://example.com/edit-pdf.html">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFChum">
+<meta property="og:title" content="Edit PDF Text Online, Free PDF Editor | PDFChum">
+<meta property="og:description" content="Change existing text in a PDF or add new text anywhere on the page. Pick the font, size, colour, bold and italic. Free, private and works in your browser.">
+<meta property="og:url" content="https://example.com/edit-pdf.html">
+<meta property="og:image" content="https://example.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-0000000000000000">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="styles.css?v=11">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "PDFChum Edit PDF", "url": "https://example.com/edit-pdf.html", "description": "Change existing text in a PDF or add new text anywhere on the page. Pick the font, size, colour, bold and italic. Free, private and works in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "PDFChum", "url": "https://example.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/"}, {"@type": "ListItem", "position": 2, "name": "Edit PDF", "item": "https://example.com/edit-pdf.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It's completely free, with no sign-up, no watermark added by us and no daily limits. The site is supported by ads."}}, {"@type": "Question", "name": "Are my files uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. All processing happens inside your web browser on your own device. Your files are never sent to PDFChum or anyone else."}}, {"@type": "Question", "name": "Why can't I click any text in my PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Your PDF is probably a scan or was made from images, so its pages are pictures rather than text. This includes Word, Excel and PowerPoint files converted with our Convert to PDF tool. You can still place new text with Add text."}}, {"@type": "Question", "name": "Will the edited text match the original font?", "acceptedAnswer": {"@type": "Answer", "text": "PDFChum picks the closest standard font (Helvetica, Times or Courier) in the original size and colour. You can change the font, size, colour and style in the toolbar."}}, {"@type": "Question", "name": "Can I edit images in the PDF?", "acceptedAnswer": {"@type": "Answer", "text": "No. The editor changes and adds text only."}}]}]}</script>
+</head>
+<body>
+<header style="background:var(--surface);border-bottom:1px solid var(--border)">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="pt-4">
+      <a class="brand" href="index.html"><span class="brand-badge" aria-hidden="true">P</span><span><span class="font-bold text-lg leading-tight" style="display:block">PDFChum</span><span class="muted text-xs" style="display:block">100% in your browser. Your files never leave this device.</span></span></a>
+    </div>
+    <nav class="grid grid-cols-2 sm:flex sm:overflow-x-auto mt-2" aria-label="PDF tools">
+      <a class="tab" href="convert-to-pdf.html">Text / Image to PDF</a>
+      <a class="tab" href="merge-split-pdf.html">Merge / Split</a>
+      <a class="tab" href="watermark-pdf.html">Watermark</a>
+      <a class="tab" href="sign-pdf.html">Sign PDF</a>
+      <a class="tab" href="edit-pdf.html" aria-current="page">Edit PDF</a>
+      <a class="tab" href="compress-pdf.html">Compress PDF</a>
+    </nav>
+  </div>
+</header>
+<main class="max-w-4xl mx-auto px-4 py-6">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> › <span aria-current="page">Edit PDF</span></nav>
+<h1 class="page-title">Edit Text in a PDF</h1>
+<p class="lead">Fix a typo, update a date or fill in a blank. Click the text you want to change, or add new text anywhere on the page.</p>
+<div id="msg" class="hid mb-4" role="status"></div>
+<section id="p-edit" class="card" aria-label="Tool">
+  <label class="drop"><input id="ed-in" type="file" accept="application/pdf,.pdf" class="hid"><b>Choose a PDF</b> <span id="ed-name" class="muted">to edit</span></label>
+  <div id="ed-ui" class="hid mt-4">
+    <div class="flex flex-wrap items-center gap-3 mb-3">
+      <div class="seg" id="ed-seg"><button data-m="edit" aria-pressed="true">Edit text</button><button data-m="add" aria-pressed="false">Add text</button></div>
+      <button id="ed-prev" class="btn2" aria-label="Previous page">←</button><span id="ed-pg" class="text-sm"></span><button id="ed-next" class="btn2" aria-label="Next page">→</button>
+      <button id="ed-undo" class="btn2">Undo last change</button>
+    </div>
+    <div id="ed-tool" class="flex flex-wrap items-end gap-3 mb-3 text-sm">
+      <div><label class="lbl" for="ed-font">Font</label><select id="ed-font" class="inp"><option value="H">Helvetica (sans)</option><option value="T">Times (serif)</option><option value="C">Courier (mono)</option></select></div>
+      <div><label class="lbl" for="ed-size">Size (pt)</label><input id="ed-size" type="number" min="4" max="144" value="12" class="inp" style="width:80px"></div>
+      <div><label class="lbl" for="ed-color">Color</label><input id="ed-color" type="color" value="#000000" class="inp" style="padding:2px;height:38px;width:56px"></div>
+      <label class="flex items-center gap-1"><input type="checkbox" id="ed-b"> Bold</label><label class="flex items-center gap-1"><input type="checkbox" id="ed-i"> Italic</label>
+    </div>
+    <p id="ed-hint" class="muted text-sm mb-2">Click any text on the page to edit it. Press Enter to apply. The original size, position, color and the closest matching font are kept.</p>
+    <div style="overflow-x:auto"><div id="ed-wrap" style="position:relative;display:inline-block"><canvas id="ed-cv" class="pv"></canvas><div id="ed-ov" style="position:absolute;left:0;top:0"></div></div></div>
+    <div class="grid sm:grid-cols-[1fr_auto] gap-3 items-end mt-4"><div><label class="lbl" for="fn-edit">File name</label><input id="fn-edit" class="inp" value="edited"></div><button id="ed-go" class="btn">Save &amp; download</button></div>
+  </div>
+</section>
+<p class="muted text-xs text-center mt-3">Processing happens locally with pdf-lib and PDF.js. Nothing is uploaded.</p>
+<article class="content">
+<h2>How to edit a PDF</h2>
+<ol>
+<li>Choose your PDF. The first page opens with every editable line of text outlined.</li>
+<li>In <strong>Edit text</strong> mode, click a line, type your change and press <strong>Enter</strong>. Press <strong>Esc</strong> to cancel.</li>
+<li>In <strong>Add text</strong> mode, click anywhere on the page, type and press Enter.</li>
+<li>Use the toolbar to change the font, size, colour, bold or italic. The arrows move between pages, and <strong>Undo last change</strong> removes your most recent edit.</li>
+<li>Click <strong>Save &amp; download</strong>.</li>
+</ol>
+<h2>How editing works</h2>
+<p>When you change a line, PDFChum covers the original with a box in the page's background colour and writes your new text on top. The original size and position are kept, and the closest standard font (Helvetica, Times or Courier) is chosen to match.</p>
+<p><strong>Important:</strong> the original text is covered, not erased, so it may still be found by copying or searching the file. Don't rely on this tool to remove confidential information. Use a dedicated redaction tool for that.</p>
+<h2>Limitations</h2>
+<ul>
+<li>Scanned or photographed documents contain pictures of text, not real text, so there's nothing to edit. You can still use <strong>Add text</strong>.</li>
+<li>The standard PDF fonts support Latin letters only. Emoji and other alphabets can't be added.</li>
+<li>Text set at an angle can't be edited.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Is it free?</summary><p>Yes. It&#x27;s completely free, with no sign-up, no watermark added by us and no daily limits. The site is supported by ads.</p></details>
+<details><summary>Are my files uploaded to a server?</summary><p>No. All processing happens inside your web browser on your own device. Your files are never sent to PDFChum or anyone else.</p></details>
+<details><summary>Why can&#x27;t I click any text in my PDF?</summary><p>Your PDF is probably a scan or was made from images, so its pages are pictures rather than text. This includes Word, Excel and PowerPoint files converted with our Convert to PDF tool. You can still place new text with Add text.</p></details>
+<details><summary>Will the edited text match the original font?</summary><p>PDFChum picks the closest standard font (Helvetica, Times or Courier) in the original size and colour. You can change the font, size, colour and style in the toolbar.</p></details>
+<details><summary>Can I edit images in the PDF?</summary><p>No. The editor changes and adds text only.</p></details>
+</div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="cols">
+      <div><h2>PDF tools</h2><ul><li><a href="convert-to-pdf.html">Convert to PDF</a></li><li><a href="merge-split-pdf.html">Merge &amp; Split PDF</a></li><li><a href="watermark-pdf.html">Watermark PDF</a></li><li><a href="sign-pdf.html">Sign PDF</a></li><li><a href="edit-pdf.html">Edit PDF</a></li><li><a href="compress-pdf.html">Compress PDF</a></li></ul></div>
+      <div><h2>PDFChum</h2><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div>
+      <div><h2>Private by design</h2><p class="text-sm muted" style="line-height:1.6">Files are processed on your own device with pdf-lib and PDF.js. They are never uploaded to a server.</p></div>
+    </div>
+    <p class="fine">© 2026 PDFChum. Free online PDF tools.</p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="js/common.js?v=11" defer></script>
+<script src="js/edit.js?v=11" defer></script>
+</body>
+</html>

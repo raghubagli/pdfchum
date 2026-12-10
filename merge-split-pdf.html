@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merge PDF &amp; Split PDF Online, Free and Private | PDFChum</title>
+<meta name="description" content="Combine several PDFs into one, or split a PDF into single pages or custom page ranges. Free, no sign-up, and your files never leave your browser.">
+<link rel="canonical" href="https://example.com/merge-split-pdf.html">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFChum">
+<meta property="og:title" content="Merge PDF &amp; Split PDF Online, Free and Private | PDFChum">
+<meta property="og:description" content="Combine several PDFs into one, or split a PDF into single pages or custom page ranges. Free, no sign-up, and your files never leave your browser.">
+<meta property="og:url" content="https://example.com/merge-split-pdf.html">
+<meta property="og:image" content="https://example.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-0000000000000000">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="styles.css?v=11">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "PDFChum Merge & Split PDF", "url": "https://example.com/merge-split-pdf.html", "description": "Combine several PDFs into one, or split a PDF into single pages or custom page ranges. Free, no sign-up, and your files never leave your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "PDFChum", "url": "https://example.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/"}, {"@type": "ListItem", "position": 2, "name": "Merge & Split PDF", "item": "https://example.com/merge-split-pdf.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It's completely free, with no sign-up, no watermark added by us and no daily limits. The site is supported by ads."}}, {"@type": "Question", "name": "Are my files uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. All processing happens inside your web browser on your own device. Your files are never sent to PDFChum or anyone else."}}, {"@type": "Question", "name": "How many PDFs can I merge at once?", "acceptedAnswer": {"@type": "Answer", "text": "There's no fixed limit. The practical limit depends on your device's memory. Merging dozens of ordinary documents is fine on most computers and phones."}}, {"@type": "Question", "name": "Does splitting or merging reduce quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pages are copied as they are, so the text and images keep their original quality."}}, {"@type": "Question", "name": "Can I split one PDF into several page ranges at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Custom groups and enter ranges such as 1-3, 4, 6-end. Each range becomes a separate PDF, downloaded together as a ZIP file."}}]}]}</script>
+</head>
+<body>
+<header style="background:var(--surface);border-bottom:1px solid var(--border)">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="pt-4">
+      <a class="brand" href="index.html"><span class="brand-badge" aria-hidden="true">P</span><span><span class="font-bold text-lg leading-tight" style="display:block">PDFChum</span><span class="muted text-xs" style="display:block">100% in your browser. Your files never leave this device.</span></span></a>
+    </div>
+    <nav class="grid grid-cols-2 sm:flex sm:overflow-x-auto mt-2" aria-label="PDF tools">
+      <a class="tab" href="convert-to-pdf.html">Text / Image to PDF</a>
+      <a class="tab" href="merge-split-pdf.html" aria-current="page">Merge / Split</a>
+      <a class="tab" href="watermark-pdf.html">Watermark</a>
+      <a class="tab" href="sign-pdf.html">Sign PDF</a>
+      <a class="tab" href="edit-pdf.html">Edit PDF</a>
+      <a class="tab" href="compress-pdf.html">Compress PDF</a>
+    </nav>
+  </div>
+</header>
+<main class="max-w-4xl mx-auto px-4 py-6">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> › <span aria-current="page">Merge &amp; Split PDF</span></nav>
+<h1 class="page-title">Merge and Split PDF Files</h1>
+<p class="lead">Join PDFs in the order you want, or break one PDF into separate files by page or by page range.</p>
+<div id="msg" class="hid mb-4" role="status"></div>
+<section id="p-merge" class="card" aria-label="Tool">
+  <div class="seg mb-4" id="seg-ms"><button data-m="merge" aria-pressed="true">Merge</button><button data-m="split" aria-pressed="false">Split</button></div>
+  <div id="m-merge">
+    <label class="drop"><input id="mg-in" type="file" accept="application/pdf,.pdf" multiple class="hid"><b>Choose PDFs</b> <span class="muted">to merge (select several)</span></label>
+    <div id="mg-list"></div>
+    <div class="grid sm:grid-cols-[1fr_auto] gap-3 items-end mt-4"><div><label class="lbl" for="fn-merge">File name</label><input id="fn-merge" class="inp" value="merged"></div><button id="mg-go" class="btn">Merge &amp; download</button></div>
+  </div>
+  <div id="m-split" class="hid">
+    <label class="drop"><input id="sp-in" type="file" accept="application/pdf,.pdf" class="hid"><b>Choose a PDF</b> <span class="muted">to extract pages from</span></label>
+    <p id="sp-info" class="mt-3 font-medium"></p>
+    <fieldset id="sp-mode" class="mt-3"><legend class="lbl">Split method</legend><div class="flex flex-wrap gap-x-6 gap-y-2"><label class="flex items-center gap-2"><input type="radio" name="sp-mode" value="each" checked> Split every page separately</label><label class="flex items-center gap-2"><input type="radio" name="sp-mode" value="groups"> Custom groups</label></div></fieldset>
+    <div id="sp-o-groups" class="mt-3 hid"><label class="lbl" for="sp-groups">Groups (each becomes its own PDF)</label><input id="sp-groups" class="inp" placeholder="e.g. 1-3, 4, 5"><label class="flex items-center gap-2 mt-2 text-sm"><input type="checkbox" id="sp-rest" checked> Keep all remaining pages together in one last PDF</label><p class="muted text-sm mt-1">Example: <b>1-3, 4, 5</b> keeps pages 1–3 together, splits 4 and 5 individually, and keeps the rest as one file. You can also use “end”, like 6-end.</p></div>
+    <p id="sp-o-each" class="muted text-sm mt-3">Every page is saved as its own PDF and bundled into a ZIP file.</p>
+    <div class="mt-3"><label class="lbl" for="fn-split">File name</label><input id="fn-split" class="inp" value="split"></div>
+    <button id="sp-go" class="btn mt-4">Split &amp; download</button>
+  </div>
+</section>
+<p class="muted text-xs text-center mt-3">Processing happens locally with pdf-lib and PDF.js. Nothing is uploaded.</p>
+<article class="content">
+<h2>How to merge PDF files</h2>
+<ol>
+<li>Choose <strong>Merge</strong> and select two or more PDF files. You can add more files in several goes.</li>
+<li>Use the arrows to put the files in the right order, or ✕ to remove one.</li>
+<li>Click <strong>Merge &amp; download</strong> to get one combined PDF.</li>
+</ol>
+<h2>How to split a PDF</h2>
+<ol>
+<li>Choose <strong>Split</strong> and select a PDF. PDFChum shows how many pages it has.</li>
+<li>Pick <strong>Split every page separately</strong> to get one file per page, or <strong>Custom groups</strong> to choose your own page ranges.</li>
+<li>For custom groups, type the ranges separated by commas, for example <strong>1-3, 4, 6-end</strong>. Each group becomes its own PDF. Tick <em>Keep all remaining pages together</em> to collect any pages you didn't list into one last file.</li>
+<li>Click <strong>Split &amp; download</strong>. When there is more than one file, they arrive together in a single ZIP file.</li>
+</ol>
+<h2>Page range examples</h2>
+<ul>
+<li><strong>1-3</strong>: pages 1, 2 and 3 in one file.</li>
+<li><strong>5</strong>: page 5 on its own.</li>
+<li><strong>8-end</strong>: page 8 through to the last page.</li>
+<li><strong>1-2, 3-4, 5-end</strong>: three files.</li>
+</ul>
+<h2>Good to know</h2>
+<p>Pages are copied exactly as they are, so text, images and quality don't change. The bookmark list (outline) from the original files isn't carried over into merged files. Password-protected PDFs need to be unlocked before you can merge or split them.</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Is it free?</summary><p>Yes. It&#x27;s completely free, with no sign-up, no watermark added by us and no daily limits. The site is supported by ads.</p></details>
+<details><summary>Are my files uploaded to a server?</summary><p>No. All processing happens inside your web browser on your own device. Your files are never sent to PDFChum or anyone else.</p></details>
+<details><summary>How many PDFs can I merge at once?</summary><p>There&#x27;s no fixed limit. The practical limit depends on your device&#x27;s memory. Merging dozens of ordinary documents is fine on most computers and phones.</p></details>
+<details><summary>Does splitting or merging reduce quality?</summary><p>No. Pages are copied as they are, so the text and images keep their original quality.</p></details>
+<details><summary>Can I split one PDF into several page ranges at once?</summary><p>Yes. Choose Custom groups and enter ranges such as 1-3, 4, 6-end. Each range becomes a separate PDF, downloaded together as a ZIP file.</p></details>
+</div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="cols">
+      <div><h2>PDF tools</h2><ul><li><a href="convert-to-pdf.html">Convert to PDF</a></li><li><a href="merge-split-pdf.html">Merge &amp; Split PDF</a></li><li><a href="watermark-pdf.html">Watermark PDF</a></li><li><a href="sign-pdf.html">Sign PDF</a></li><li><a href="edit-pdf.html">Edit PDF</a></li><li><a href="compress-pdf.html">Compress PDF</a></li></ul></div>
+      <div><h2>PDFChum</h2><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div>
+      <div><h2>Private by design</h2><p class="text-sm muted" style="line-height:1.6">Files are processed on your own device with pdf-lib and PDF.js. They are never uploaded to a server.</p></div>
+    </div>
+    <p class="fine">© 2026 PDFChum. Free online PDF tools.</p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<script src="js/common.js?v=11" defer></script>
+<script src="js/merge-split.js?v=11" defer></script>
+</body>
+</html>
