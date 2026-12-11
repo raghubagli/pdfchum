@@ -148,15 +148,19 @@ canvas.pv{border:1px solid var(--border);border-radius:10px;background:#fff;box-
 
 /* ---------- home ---------- */
 .hero{background:linear-gradient(180deg,var(--accent-soft) 0%,var(--bg) 100%);border-bottom:1px solid var(--border)}
-.hero .inner{padding:48px 0 44px;text-align:center}
-@media (min-width:640px){.hero .inner{padding:72px 0 64px}}
-.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent);background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));border-radius:999px;padding:6px 14px;margin-bottom:18px}
+.hero .inner{padding:28px 0 26px;text-align:center}
+@media (min-width:640px){.hero .inner{padding:40px 0 36px}}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent);background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));border-radius:999px;padding:6px 14px;margin-bottom:14px}
 .eyebrow .ico{width:15px;height:15px}
 .hero h1{font-size:2.1rem;line-height:1.12;font-weight:850;letter-spacing:-.035em;margin:0 auto 14px;max-width:720px;color:var(--text)}
 @media (min-width:640px){.hero h1{font-size:3rem}}
 .hero h1 span{color:var(--accent)}
 .hero .lead{max-width:620px;margin:0 auto;font-size:1.1rem}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.hero-cta{display:flex;justify-content:center;margin-top:22px}
+.hero-cta .btn{width:100%;max-width:340px;justify-content:center;gap:10px;padding-top:13px;padding-bottom:13px;font-size:16px}
+.hero-cta .btn .ico{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.hero-cta .btn .ico{animation:none}}
 .checks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:24px;font-size:14px;color:var(--text-2);font-weight:500}
 .checks span{display:inline-flex;align-items:center;gap:6px}
 .checks .ico{width:16px;height:16px;color:var(--ok)}
@@ -227,3 +231,6 @@ select.ff{padding:0 2px;cursor:pointer}
 .an-note svg{width:14px;height:14px;fill:none;stroke:#111;stroke-width:2;stroke-linejoin:round}
 .an-pop{position:absolute;z-index:5;width:228px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-md);padding:10px}
 .an-pop textarea{resize:vertical;font-size:14px}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

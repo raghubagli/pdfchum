@@ -23,22 +23,40 @@ const blank=c=>{const t=document.createElement('canvas');t.width=t.height=24;con
 async function shot(el,sc){const o={scale:sc,backgroundColor:'#ffffff',useCORS:true,logging:false};
   try{const c=flat(await html2canvas(el,{...o,foreignObjectRendering:true}));if(!blank(c))return c}catch(_){}
   return flat(await html2canvas(el,o))}
-async function putPage(d,c,w,h){const img=await d.embedJpg(c.toDataURL('image/jpeg',.92)),p=d.addPage([w*P,h*P]);p.drawImage(img,{x:0,y:0,width:w*P,height:h*P})}
-async function putSliced(d,c,cssW,pw,ph,m){const k=Math.min(1,(pw-2*m)/(cssW*P)),r=c.width/cssW,pt=P*k,sh=Math.floor((ph-2*m)/pt*r);
+/* Selectable text: the page itself is a picture, so the words of the rendered document are laid over it as
+   invisible text in the same places. It can be selected, copied and searched, like a scanned PDF with OCR. */
+function textRuns(el){const base=el.getBoundingClientRect(),out=[],tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),r=document.createRange();let n;
+  while((n=tw.nextNode())){const s=n.nodeValue;if(!s.trim()||!n.parentElement)continue;const cs=getComputedStyle(n.parentElement);if(cs.visibility==='hidden')continue;
+    const re=/\S+/g;let m,cur=null;
+    while((m=re.exec(s))){r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const q=r.getClientRects()[0];if(!q||q.width<.5||q.height<2)continue;
+      const x=q.left-base.left,y=q.top-base.top;
+      if(cur&&Math.abs(cur.y-y)<q.height*.5&&x>=cur.x+cur.w-2&&x-(cur.x+cur.w)<q.height*1.5){cur.t+=' '+m[0];cur.w=x+q.width-cur.x;cur.h=Math.max(cur.h,q.height)}
+      else{if(cur)out.push(cur);cur={t:m[0],x,y,w:q.width,h:q.height}}}
+    if(cur)out.push(cur)}
+  return out}
+function putText(p,font,ok,runs,map){if(!font||!runs.length)return;const L=PDFLib,key=p.node.newFontDictionary('F',font.ref),ops=[L.pushGraphicsState()];
+  for(const run of runs){const t=Array.from(run.t+' ').map(c=>{let v=ok.get(c);if(v===undefined){try{font.encodeText(c);font.widthOfTextAtSize(c,10);v=true}catch(_){v=false}ok.set(c,v)}return v?c:' '}).join('');
+    if(!t.trim())continue;const q=map(run);if(!q||q.size<=0)continue;const hw=font.widthOfTextAtSize(t.trimEnd(),q.size);if(!hw)continue;
+    ops.push(L.beginText(),L.setFontAndSize(key,q.size),L.setTextRenderingMode(L.TextRenderingMode.Invisible),L.setCharacterSqueeze(Math.min(500,Math.max(20,q.w/hw*100))),L.setTextMatrix(1,0,0,1,q.x,q.y),L.showText(font.encodeText(t)),L.endText())}
+  ops.push(L.popGraphicsState());p.pushOperators(...ops)}
+async function putPage(d,c,w,h,tx){const img=await d.embedJpg(c.toDataURL('image/jpeg',.92)),p=d.addPage([w*P,h*P]);p.drawImage(img,{x:0,y:0,width:w*P,height:h*P});
+  if(tx)putText(p,tx.font,tx.ok,tx.runs,r=>({x:r.x*P,y:(h-r.y-r.h*.8)*P,size:r.h/1.15*P,w:r.w*P}))}
+async function putSliced(d,c,cssW,pw,ph,m,tx){const k=Math.min(1,(pw-2*m)/(cssW*P)),r=c.width/cssW,pt=P*k,sh=Math.floor((ph-2*m)/pt*r);
   for(let y=0;y<c.height;y+=sh){const hh=Math.min(sh,c.height-y),t=document.createElement('canvas');t.width=c.width;t.height=hh;const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,t.width,hh);x.drawImage(c,0,y,c.width,hh,0,0,c.width,hh);
-    const img=await d.embedJpg(t.toDataURL('image/jpeg',.92)),p=d.addPage([pw,ph]);p.drawImage(img,{x:m,y:ph-m-hh/r*pt,width:c.width/r*pt,height:hh/r*pt})}}
-async function addRich(d,it){const buf=await rd(it.f),st=stage();
+    const img=await d.embedJpg(t.toDataURL('image/jpeg',.92)),p=d.addPage([pw,ph]);p.drawImage(img,{x:m,y:ph-m-hh/r*pt,width:c.width/r*pt,height:hh/r*pt});
+    if(tx){const a=y/r,b=(y+hh)/r;putText(p,tx.font,tx.ok,tx.runs.filter(q=>{const bl=q.y+q.h*.8;return bl>=a&&bl<b}),q=>({x:m+q.x*pt,y:ph-m-(q.y+q.h*.8-a)*pt,size:q.h/1.15*pt,w:q.w*pt}))}}}
+async function addRich(d,it,font,ok){const T=el=>font?{font,ok,runs:textRuns(el)}:null;const buf=await rd(it.f),st=stage();
   try{
     if(it.ext==='docx'){await docx.renderAsync(buf,st,null,{inWrapper:false,breakPages:true});await sleep(200);
       const secs=[...st.querySelectorAll('section.docx')];if(!secs.length)throw new Error('No pages rendered');
-      for(const s of secs)await putPage(d,await shot(s,secs.length>25?1.5:2),s.offsetWidth,s.offsetHeight)}
+      for(const s of secs){const tx=T(s);await putPage(d,await shot(s,secs.length>25?1.5:2),s.offsetWidth,s.offsetHeight,tx)}}
     else if(it.ext==='pptx'){const w=960,h=540,pv=pptxPreview.init(st,{width:w,height:h});await pv.preview(buf);await sleep(400);
       const sl=[...st.querySelectorAll('.pptx-preview-slide-wrapper')];if(!sl.length)throw new Error('No slides rendered');
-      for(const s of sl)await putPage(d,await shot(s,sl.length>25?1.5:2),w,h)}
+      for(const s of sl){const tx=T(s);await putPage(d,await shot(s,sl.length>25?1.5:2),w,h,tx)}}
     else{const wb=XLSX.read(buf,{type:'array'});
       for(const n of wb.SheetNames){const box=document.createElement('div');box.className='xl';const t=document.createElement('h3');t.textContent=n;box.append(t);
         const w=document.createElement('div');w.innerHTML=XLSX.utils.sheet_to_html(wb.Sheets[n],{header:'',footer:''});box.append(w);st.append(box);
-        await putSliced(d,await shot(box,2),box.offsetWidth,842,595,28);box.remove()}}
+        const tx=T(box);await putSliced(d,await shot(box,2),box.offsetWidth,842,595,28,tx);box.remove()}}
   }finally{st.remove()}}
 $('#tx-go').onclick=e=>run(e.currentTarget,'Creating…',async()=>{
   if(!docs.length)throw new Error('Add at least one document first.');
@@ -52,7 +70,7 @@ $('#tx-go').onclick=e=>run(e.currentTarget,'Creating…',async()=>{
     for(const para of text.split('\n')){let cur='';for(const w of para.split(' ').flatMap(fit)){const t=cur?cur+' '+w:w;if(font.widthOfTextAtSize(t,S)<=mw)cur=t;else{if(cur)line(cur);cur=w}}line(cur)}};
   for(const it of docs){
     if(!TXT.includes(it.ext)){const n0=d.getPageCount();
-      try{await addRich(d,it);continue}catch(err){console.error(err);while(d.getPageCount()>n0)d.removePage(d.getPageCount()-1);fell.push(it.name)}}
+      try{await addRich(d,it,font,ok);continue}catch(err){console.error(err);while(d.getPageCount()>n0)d.removePage(d.getPageCount()-1);fell.push(it.name)}}
     try{addText(await extractText(it.f))}catch(err){console.error(err);throw new Error('Couldn’t read “'+it.name+'”. It may be damaged or password-protected.')}}
   await save(await d.save(),fname('#fn-text','document'));
   const notes=[];if(fell.length)notes.push('Couldn’t keep the original layout of '+fell.join(', ')+', so plain text was used.');if(bad)notes.push(bad+' unsupported character(s) were replaced with “?”.');
