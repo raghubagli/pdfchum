@@ -20,6 +20,6 @@
   });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
   // close it if the screen grows to desktop width, where the links show in the bar
-  var mq = window.matchMedia('(min-width: 1100px)');
+  var mq = window.matchMedia('(min-width: 1200px)');
   (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function (m) { if (m.matches) setOpen(false); });
 })();
