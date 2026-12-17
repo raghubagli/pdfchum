@@ -1,5 +1,5 @@
 /* PDFChum shared helpers: messages, saving, previews, page geometry. Loaded on every tool page. */
-const {PDFDocument,StandardFonts,rgb,degrees}=PDFLib;
+const {PDFDocument,StandardFonts,rgb,degrees}=window.PDFLib||{};
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const $=s=>document.querySelector(s);
 let mt;
@@ -8,7 +8,7 @@ function clr(){$('#msg').className='hid'}
 async function run(b,label,fn){const t=b.textContent;b.disabled=true;b.classList.add('loading');b.textContent=label;clr();try{await fn()}catch(e){console.error(e);msg(e.message||'Something went wrong. Please try again.','err')}finally{b.disabled=false;b.classList.remove('loading');b.textContent=t}}
 const isPdf=f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name);
 const rd=f=>f.arrayBuffer();
-async function loadPdf(buf){try{return await PDFDocument.load(buf)}catch(e){throw new Error('Couldn’t read that PDF. It may be damaged or password-protected.')}}
+async function loadPdf(buf){try{return await PDFDocument.load(buf)}catch(e){throw new Error(/encrypt/i.test(e&&e.message||'')?'This PDF is password-protected or locked. Unlock it first with the Unlock PDF tool, then try again.':'Couldn’t read that PDF. It may be damaged or password-protected.')}}
 const stem=n=>n.replace(/\.[^.]+$/,'');
 function autoName(id,name,suffix){const el=$(id);if(name&&!el.dataset.dirty)el.value=stem(name)+'_'+suffix}
 const fname=(id,d)=>(($(id).value||'').replace(/\.pdf$/i,'').replace(/[\\/:*?"<>|]+/g,'_').trim()||d)+'.pdf';
